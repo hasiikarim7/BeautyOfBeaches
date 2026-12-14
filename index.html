@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeautyOfBeaches — Coastal Escapes &amp; Sustainable Economic Tourism</title>
+  <meta name="description" content="Explore famous beaches across North, South, West, and East zones. Interactive coastal telemetry, 4K archival gallery, travel & transit guides, and downloadable PDF/DOC reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <!-- Brand Logo & Identity -->
+      <a href="#explore" class="brand-block" data-nav="explore" aria-label="BeautyOfBeaches Home">
+        <div class="brand-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)" />
+            <path d="M7 22C10.5 18.5 14 18.5 17.5 22C21 25.5 24.5 25.5 29 21" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M7 16C10.5 12.5 14 12.5 17.5 16C21 19.5 24.5 19.5 29 15" stroke="#9CEAEF" stroke-width="2" stroke-linecap="round" />
+            <circle cx="25.5" cy="10.5" r="2.6" fill="#FBBF24" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0D8A96" />
+                <stop offset="1" stop-color="#0A5963" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">BeautyOfBeaches</span>
+          <span class="brand-subtitle">COASTAL ESCAPES &amp; ECONOMIC TOURISM</span>
+        </div>
+      </a>
+
+      <!-- Primary SPA Navigation -->
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <button class="nav-link is-active" data-nav="explore" type="button">
+          <span>Explore Zones</span>
+        </button>
+        <button class="nav-link" data-nav="gallery" type="button">
+          <span>Beach Gallery</span>
+        </button>
+        <button class="nav-link" data-nav="transit" type="button">
+          <span>Transit &amp; Travel Ads</span>
+        </button>
+        <button class="nav-link" data-nav="tickets" type="button">
+          <span>Book Tickets</span>
+        </button>
+        <button class="nav-link" data-nav="feedback" type="button">
+          <span>Feedback &amp; Queries</span>
+        </button>
+        <button class="nav-link" data-nav="about" type="button">
+          <span>About Us &amp; Contact</span>
+        </button>
+        <button class="nav-link" data-nav="sitemap" type="button">
+          <span>Site Map</span>
+        </button>
+      </nav>
+
+      <!-- Top Right Visitor Counter (beside Coastal Emblem) & Download CTA -->
+      <div class="header-right-cluster">
+        <div class="visitor-counter-pill" title="Live Shoreline Visitor Registry">
+          <span class="visitor-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#E6F6F7" stroke="#0E7480" stroke-width="1.6"/>
+              <path d="M5 14C7.5 11.5 10 11.5 12 14C14 16.5 16.5 16.5 19 14" stroke="#0E7480" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="15.5" cy="8.5" r="1.8" fill="#D97706"/>
+            </svg>
+          </span>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="visitor-count-num" id="visitorCountDisplay">128,490</span>
+          <span class="visitor-count-label">Active Visitors</span>
+        </div>
+
+        <button class="btn-download-header" id="openDownloadModalBtn" type="button">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16.5h12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download Guides</span>
+          <span class="badge-mini">PDF/DOC</span>
+        </button>
+
+        <button class="btn-icon-circle" id="quickLocateBtn" type="button" title="Refresh GPS Shoreline Telemetry" aria-label="Refresh GPS Telemetry">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="6" />
+            <circle cx="10" cy="10" r="2" fill="currentColor" />
+            <path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (Fade In/Out) -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <div class="mobile-nav-links">
+        <button class="mobile-nav-link is-active" data-nav="explore" type="button">Explore Zones (North / South / West / East)</button>
+        <button class="mobile-nav-link" data-nav="gallery" type="button">Beach Gallery (4K Showcase)</button>
+        <button class="mobile-nav-link" data-nav="transit" type="button">Transit &amp; Travel Ads (Bus &amp; Flights)</button>
+        <button class="mobile-nav-link" data-nav="tickets" type="button">Book Tickets &amp; Eco-Passes</button>
+        <button class="mobile-nav-link" data-nav="feedback" type="button">Feedback &amp; Queries</button>
+        <button class="mobile-nav-link" data-nav="about" type="button">About Us &amp; Contact Us</button>
+        <button class="mobile-nav-link" data-nav="sitemap" type="button">Interactive Site Map</button>
+      </div>
+      <div class="mobile-nav-footer">
+        <button class="btn-primary-teal full-width" id="mobileDownloadBtn" type="button">Download Coastal Guides (PDF / DOC)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Viewport -->
+  <main class="spa-viewport" id="spaViewport">
+
+    <!-- ==================== VIEW 1: EXPLORE ZONES ==================== -->
+    <section class="spa-view is-active" id="view-explore" data-view="explore">
+      <div class="container">
+        <!-- Hero Banner with Rotating Famous Beach Images -->
+        <div class="hero-card reveal-on-scroll">
+          <div class="hero-slides" id="heroSlides">
+            <!-- Populated dynamically with famous beaches across zones -->
+          </div>
+          <div class="hero-overlay-gradient"></div>
+          <div class="hero-content">
+            <div class="hero-top-badges">
+              <span class="pill-dark-glass">
+                <span class="dot-cyan"></span>
+                GLOBAL MARINE REGISTRY &bull; 2026 EDITION
+              </span>
+              <span class="pill-dark-glass">
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M8 1.5l5 2v4c0 3.3-2.1 6.1-5 7-2.9-.9-5-3.7-5-7v-4l5-2z"/>
+                  <path d="M5.8 8.2l1.5 1.5 3-3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Certified 100% UN Sustainable Blue Carbon Compliant
+              </span>
+            </div>
+
+            <div class="hero-eyebrow">ECOLOGICAL TOURISM &bull; BLUE HORIZONS INITIATIVE</div>
+            <h1 class="hero-title">World&rsquo;s Most Untamed Shores</h1>
+            <h2 class="hero-subtitle-teal">Economic Powerhouses of Sustainable Coastal Tourism</h2>
+            <p class="hero-desc">
+              Traverse 24 internationally monitored shoreline ecosystems across North, South, West, and East zones. Explore verified tidal telemetry, 4K drone videos, pristine sand preserves, and book eco-passes online.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn-hero-primary" id="heroDownloadPdfBtn" type="button">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 2h6l4 4v11a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+                  <path d="M12 2v4h4M8 12h4M8 15h4" stroke-linecap="round"/>
+                </svg>
+                <span>Download Full Coastal Guidebook</span>
+                <span class="tag-pill">PDF</span>
+              </button>
+              <button class="btn-hero-secondary" id="heroDownloadDocBtn" type="button">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 3h7l4 4v10a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z"/>
+                  <path d="M8 10h4M8 13h4" stroke-linecap="round"/>
+                </svg>
+                <span>Export All Zone Data Sheets</span>
+                <span class="tag-pill-light">DOC</span>
+              </button>
+            </div>
+
+            <!-- Hero Carousel Controls -->
+            <div class="hero-carousel-bar">
+              <div class="hero-slide-caption" id="heroSlideCaption">
+                <span class="slide-zone-badge">NORTH ZONE</span>
+                <span class="slide-beach-name">Reynisfjara Coast, Iceland</span>
+              </div>
+              <div class="hero-slide-dots" id="heroSlideDots"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 KPI Stat Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-card animate-float-up" style="--delay: 0.05s">
+            <div class="kpi-icon kpi-icon-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/><path d="M14.5 9.5l-5 2-2 5 5-2 2-5z"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value" data-count-target="140000">140,000</div>
+              <div class="kpi-label">KM COASTLINE CATALOGED</div>
+              <div class="kpi-sub">Satellite buoy mapped in 2025</div>
+            </div>
+          </div>
+
+          <div class="kpi-card animate-float-up" style="--delay: 0.1s">
+            <div class="kpi-icon kpi-icon-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value text-gold">1 in 10</div>
+              <div class="kpi-label">GLOBAL TOURISM JOBS</div>
+              <div class="kpi-sub">Sustainable artisanal livelihoods</div>
+            </div>
+          </div>
+
+          <div class="kpi-card animate-float-up" style="--delay: 0.15s">
+            <div class="kpi-icon kpi-icon-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 3-1M3 10c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 3-1" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value text-teal">98.4%</div>
+              <div class="kpi-label">WATER CLARITY INDEX</div>
+              <div class="kpi-sub">Secchi disk test standard</div>
+            </div>
+          </div>
+
+          <div class="kpi-card animate-float-up" style="--delay: 0.2s">
+            <div class="kpi-icon kpi-icon-slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2l8 3v6c0 5.2-3.4 9.7-8 11-4.6-1.3-8-5.8-8-11V5l8-3z"/>
+              </svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value">24/24</div>
+              <div class="kpi-label">MARINE SANCTUARIES OPEN</div>
+              <div class="kpi-sub">Zero-spill protected zones</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone-Wise Coastal Categorization Section -->
+        <div class="section-header-row" id="zoneCatalogAnchor">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 010 12M8 2a9 9 0 000 12"/>
+              </svg>
+              HORIZON SECTORS
+            </div>
+            <h2 class="section-title">Zone-Wise Coastal Categorization</h2>
+            <p class="section-desc">Switch between geolocated oceanic horizons (North, South, West &amp; East) to audit coastal accessibility, water dynamics, and economic impact files.</p>
+          </div>
+          <div class="displaying-pill">
+            <span>Displaying:</span>
+            <strong id="zoneDisplayingCount">24 Registered Shores</strong>
+          </div>
+        </div>
+
+        <!-- Zone Navigation Pill Bar -->
+        <div class="zone-filter-bar" role="tablist" aria-label="Filter Beaches by Zone">
+          <button class="zone-pill is-active" data-zone="all" type="button" role="tab" aria-selected="true">
+            <span class="zone-dot"></span>
+            <span>All Zones (24 Shores)</span>
+          </button>
+          <button class="zone-pill" data-zone="north" type="button" role="tab" aria-selected="false">
+            <span class="zone-arrow">&uarr;</span>
+            <span>North Horizon <small>(6 Shores)</small></span>
+          </button>
+          <button class="zone-pill" data-zone="south" type="button" role="tab" aria-selected="false">
+            <span class="zone-arrow">&darr;</span>
+            <span>South Horizon <small>(6 Shores)</small></span>
+          </button>
+          <button class="zone-pill" data-zone="west" type="button" role="tab" aria-selected="false">
+            <span class="zone-arrow">&larr;</span>
+            <span>West Horizon <small>(6 Shores)</small></span>
+          </button>
+          <button class="zone-pill" data-zone="east" type="button" role="tab" aria-selected="false">
+            <span class="zone-arrow">&rarr;</span>
+            <span>East Horizon <small>(6 Shores)</small></span>
+          </button>
+        </div>
+
+        <!-- 12 Beach Cards Grid -->
+        <div class="beach-cards-grid" id="beachCardsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Interactive Desktop Shoreline Map -->
+        <div class="map-panel-card">
+          <div class="map-panel-header">
+            <div>
+              <div class="section-eyebrow">GLOBAL TELEMETRY COORDINATES</div>
+              <h3 class="section-title-md">Interactive Desktop Shoreline Map</h3>
+              <p class="section-desc-sm">Live sensory pinpoint network overlaying real-time tidal surges, marine geofences, and multi-horizon buoys across North, South, West &amp; East.</p>
+            </div>
+            <div class="map-legend">
+              <span class="legend-item"><i class="dot-pin-teal"></i> Active Horizon Pin</span>
+              <span class="legend-item"><i class="dot-pin-gold"></i> Live Tide Meter</span>
+              <span class="legend-item"><i class="dot-pin-cyan"></i> Eco Geofence</span>
+            </div>
+          </div>
+
+          <div class="interactive-map-canvas" id="interactiveMapCanvas">
+            <div class="map-stage">
+              <!-- Crisp SVG World Coastline Map + Interactive Animated Pins -->
+              <svg class="world-map-svg" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice" aria-label="Interactive World Shoreline Map">
+                <defs>
+                  <linearGradient id="oceanBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D7E6EE"/>
+                    <stop offset="100%" stop-color="#C8DCE9"/>
+                  </linearGradient>
+                  <pattern id="gridLines" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(14,116,128,0.08)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="1000" height="440" fill="url(#oceanBg)"/>
+                <rect width="1000" height="440" fill="url(#gridLines)"/>
+                <!-- Equator & Horizon axis lines -->
+                <line x1="0" y1="220" x2="1000" y2="220" stroke="rgba(14,116,128,0.2)" stroke-dasharray="6 4"/>
+                <line x1="500" y1="0" x2="500" y2="440" stroke="rgba(14,116,128,0.2)" stroke-dasharray="6 4"/>
+                <!-- Stylized Continents Silhouette -->
+                <g fill="#B4CFD9" stroke="#8FB7C6" stroke-width="1.2" opacity="0.92">
+                  <!-- North America -->
+                  <path d="M90,75 L180,60 L265,72 L290,115 L250,155 L220,185 L195,215 L170,195 L145,160 L110,135 Z"/>
+                  <!-- South America -->
+                  <path d="M235,230 L295,235 L330,275 L310,340 L275,395 L250,380 L235,305 Z"/>
+                  <!-- Greenland / Iceland -->
+                  <path d="M335,45 L395,38 L415,65 L365,80 Z"/>
+                  <path d="M430,85 L455,82 L460,96 L435,98 Z"/>
+                  <!-- Europe -->
+                  <path d="M465,75 L545,62 L585,88 L560,130 L505,142 L465,120 Z"/>
+                  <!-- Africa -->
+                  <path d="M460,165 L540,160 L595,195 L580,260 L545,345 L515,355 L485,280 L450,215 Z"/>
+                  <!-- Asia -->
+                  <path d="M585,68 L740,55 L855,82 L875,140 L820,185 L765,215 L695,220 L640,190 L590,145 Z"/>
+                  <!-- SE Asia / Indonesia / Philippines -->
+                  <path d="M775,210 L815,215 L825,245 L780,248 Z"/>
+                  <path d="M735,245 L805,252 L815,270 L740,265 Z"/>
+                  <!-- Australia -->
+                  <path d="M785,295 L875,290 L905,345 L855,380 L785,360 Z"/>
+                </g>
+              </svg>
+
+              <!-- Dynamic Map Pins Container -->
+              <div class="map-pins-layer" id="mapPinsLayer"></div>
+            </div>
+
+            <!-- Marine Geofence HUD Overlay -->
+            <div class="map-hud-card">
+              <div class="hud-top">
+                <span class="hud-title">MARINE GEOFENCE HUD</span>
+                <span class="hud-status-badge">4 Horizons Online</span>
+              </div>
+              <div class="hud-row">
+                <span>Global Secchi Average:</span>
+                <strong>98.4% Pristine</strong>
+              </div>
+              <div class="hud-row">
+                <span>Tidal Amplitude Surge:</span>
+                <strong>&plusmn; 0.82m Safe Range</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explore Linked Modules Bar -->
+        <div class="linked-modules-card">
+          <div class="linked-modules-left">
+            <div class="linked-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6z"/>
+                <path d="M9 4v14M15 6v14"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Explore Linked Modules</h4>
+              <p>Instant access to comprehensive imagery catalogs, transport logistics, and coastal inquiries.</p>
+            </div>
+          </div>
+          <div class="linked-modules-actions">
+            <button class="btn-outline-sm" data-nav="gallery" type="button">Beach Gallery (20)</button>
+            <button class="btn-outline-sm" data-nav="transit" type="button">Transit &amp; Travel Ads</button>
+            <button class="btn-primary-sm" data-nav="tickets" type="button">Book Tickets</button>
+            <button class="btn-outline-sm" data-nav="feedback" type="button">Feedback &amp; Inquiries</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BEACH GALLERY ==================== -->
+    <section class="spa-view" id="view-gallery" data-view="gallery">
+      <div class="container">
+        <!-- Archival Subheader -->
+        <div class="archival-topbar">
+          <div class="archival-badges">
+            <span class="pill-soft-teal">GLOBAL ARCHIVAL INDEX &bull; REEL #804</span>
+            <span class="archival-live-text"><i class="dot-emerald"></i> Live Master HDR Pipeline Active (3,420 Master Stills)</span>
+          </div>
+          <div class="archival-res-specs">
+            <span>RESOLUTION BASELINE:</span>
+            <span class="spec-chip">3840 x 2160 UHD</span>
+            <span class="spec-chip">DCI-P3 Gamut</span>
+          </div>
+        </div>
+
+        <div class="gallery-intro-row">
+          <div>
+            <h1 class="page-hero-title">Earth&rsquo;s Luminous Shores &ndash; Curated 4K Ultra HDR Archival Showcase</h1>
+            <p class="section-desc">
+              High-fidelity visual catalog of coastal biodiversity, marine geomorphology, and sustainable tourist havens preserved through rigorous high-dynamic-range cinematography and public field telemetry.
+            </p>
+          </div>
+          <div class="gallery-view-controls">
+            <div class="view-switch-group" role="group" aria-label="Gallery layout toggle">
+              <button class="view-switch-btn is-active" id="galleryBentoBtn" type="button" title="Editorial Bento View">
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h8v8H1V1zm10 0h4v4h-4V1zm0 6h4v4h-4V7zM1 11h4v4H1v-4zm6 0h8v4H7v-4z"/></svg>
+              </button>
+              <button class="view-switch-btn" id="galleryGridBtn" type="button" title="Uniform Grid View">
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1V1zm8 0h6v6H9V1zM1 9h6v6H1V9zm8 0h6v6H9V9z"/></svg>
+              </button>
+            </div>
+            <button class="btn-outline-sm" id="exportGalleryRollBtn" type="button">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0L5 7m3 3l3-3M2 13h12" stroke-linecap="round"/></svg>
+              Export Roll (PDF)
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Zone Filter Chips -->
+        <div class="gallery-filter-row" id="galleryFilterRow">
+          <button class="filter-chip is-active" data-gfilter="all" type="button">&bull; All Archival Shots</button>
+          <button class="filter-chip" data-gfilter="north" type="button">North Zone Fjord &amp; Basalts</button>
+          <button class="filter-chip" data-gfilter="south" type="button">South Zone Coral Lagoons</button>
+          <button class="filter-chip" data-gfilter="west" type="button">West Zone Granite Formations</button>
+          <button class="filter-chip" data-gfilter="east" type="button">East Zone Powder Sands</button>
+          <button class="filter-chip" data-gfilter="aerial" type="button">Drone Aerials (4K)</button>
+        </div>
+
+        <!-- Search & Sort Bar -->
+        <div class="gallery-search-bar">
+          <div class="search-input-wrap">
+            <svg class="icon-sm search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="gallerySearchInput" maxlength="80" placeholder="Search archive by shoreline name, coordinates, sand hue, or marine zone..." aria-label="Search gallery archive" />
+          </div>
+          <div class="sort-wrap">
+            <label for="gallerySortSelect">SORT ARCHIVE:</label>
+            <select id="gallerySortSelect">
+              <option value="popular">Visitor Popularity &bull; Top Trending</option>
+              <option value="clarity">Water Clarity Index</option>
+              <option value="name">Alphabetical (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Gallery Bento / Grid -->
+        <div class="gallery-bento-grid" id="galleryGrid">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Radiometric Calibration Matrix -->
+        <div class="radiometric-strip">
+          <div class="radio-left">
+            <div class="radio-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 3h6M10 3v5l-4.5 9A2 2 0 007.3 20h9.4a2 2 0 001.8-3L14 8V3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="radio-eyebrow">ARCHIVAL QUALITY COMPLIANCE</span>
+              <h4>Radiometric Calibration Matrix</h4>
+              <p>Every coastal frame matches oceanographic buoy spectrophotometry.</p>
+            </div>
+          </div>
+          <div class="radio-metrics">
+            <div class="radio-metric">
+              <span>MEAN COASTAL CLARITY <strong>96.4%</strong></span>
+              <svg class="sparkline" viewBox="0 0 120 30">
+                <path d="M2,22 Q22,12 42,20 T82,16 T118,12" fill="none" stroke="#0E7480" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="radio-metric">
+              <span class="metric-cap">BIO-DIVERSITY INDEX</span>
+              <div class="metric-big">4.88 <small>/ 5.0 Global</small></div>
+            </div>
+            <div class="radio-metric">
+              <span class="metric-cap">148 Maritime Havens</span>
+              <div class="metric-sub">Archived in 4K HDR10</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cultural & Community Coastal Stewardship -->
+        <div class="stewardship-section">
+          <div class="stewardship-header">
+            <div>
+              <div class="section-eyebrow text-gold">SOCIO-ECOLOGICAL FIELD NARRATIVES &nbsp;&bull;&nbsp; LIVING BEACH ECONOMIES</div>
+              <h2 class="section-title">Cultural &amp; Community Coastal Stewardship</h2>
+            </div>
+            <p class="stewardship-lead">Portraits of indigenous seafarers, regenerative coral farmers, and community micro-trusts powered directly through visitor economic levies.</p>
+          </div>
+          <div class="stewardship-grid" id="stewardshipGrid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Drag & Drop Archival Exhibit Submission Banner -->
+        <div class="archival-submit-banner">
+          <div class="submit-banner-left">
+            <span class="pill-dark-glass"><i class="dot-cyan"></i> ARCHIVAL INTAKE PIPELINE OPEN</span>
+            <h2>Captured a Breathtaking Shoreline? Submit to the Global Archival Exhibit.</h2>
+            <p>Supports RAW / JPEG 4K captures, geolocated drone footage, and calibrated underwater macro reels. Accredited contributors receive attribution and direct royalty syndication.</p>
+            <div class="submit-guarantees">
+              <span>&#10003; EXIF Preservation Guarantee</span>
+              <span>&#10003; Lossless Color Pipeline</span>
+              <span>&#10003; Eco-Creator Royalties</span>
+            </div>
+          </div>
+          <div class="submit-dropzone" id="archivalDropzone">
+            <input type="file" id="archivalFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-2.5-2.5L3 19"/>
+              </svg>
+            </div>
+            <h4>Drag &amp; Drop Archival Media</h4>
+            <p>Select PNG, WEBP, or JPEG files. Instant browser preview &amp; local exhibit addition.</p>
+            <div class="dropzone-actions">
+              <button class="btn-primary-teal" id="triggerUploadBtn" type="button">Upload Photos</button>
+              <button class="btn-outline-sm" id="archivalStandardsBtn" type="button">Archival Standards</button>
+            </div>
+            <div class="upload-preview-box" id="uploadPreviewBox" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TRANSIT & TRAVEL ADS ==================== -->
+    <section class="spa-view" id="view-transit" data-view="transit">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-eyebrow">INTERMODAL COASTAL LOGISTICS &bull; SPONSORED PARTNER NETWORK</div>
+            <h1 class="page-hero-title">Transit &amp; Travel Ads &mdash; Flights, Buses &amp; Coastal Shuttles</h1>
+            <p class="section-desc">Compare sponsored air carriers, intercity eco-express buses, and island ferry connections to reach famous beaches across North, South, West, and East zones.</p>
+          </div>
+          <div class="transit-zone-select-wrap">
+            <label for="transitZoneFilter">Filter by Destination Zone:</label>
+            <select id="transitZoneFilter">
+              <option value="all">All Coastal Zones</option>
+              <option value="north">North Zone (Iceland, Oregon, Thailand)</option>
+              <option value="south">South Zone (Australia, South Africa)</option>
+              <option value="west">West Zone (Seychelles, Greece, California)</option>
+              <option value="east">East Zone (Philippines, India, Turks &amp; Caicos)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Animated Sponsored Promo Strip -->
+        <div class="promo-spotlight-banner">
+          <div class="promo-badge-animated">FEATURED TRAVEL PARTNER &bull; SAVE UP TO 28%</div>
+          <div class="promo-content-row">
+            <div>
+              <h3>BlueHorizons Sky &amp; Coastal Coach Pass 2026</h3>
+              <p>Bundle international eco-certified flights with zero-emission coastal shuttle buses directly to 12 UNESCO &amp; Blue Flag beaches.</p>
+            </div>
+            <button class="btn-hero-primary" id="openBundlePassBtn" type="button">Claim Transit Offer</button>
+          </div>
+        </div>
+
+        <!-- Flights & Bus Ads Split Grid -->
+        <div class="transit-ads-grid" id="transitAdsGrid">
+          <!-- Rendered dynamically with Flight & Bus cards -->
+        </div>
+
+        <!-- Interactive Route Fare Estimator -->
+        <div class="route-estimator-card">
+          <h3>Quick Coastal Route &amp; Fare Estimator</h3>
+          <div class="estimator-form-grid">
+            <div class="form-field">
+              <label for="estOrigin">Departure Hub</label>
+              <select id="estOrigin">
+                <option value="New York (JFK)">New York (JFK)</option>
+                <option value="London (LHR)">London (LHR)</option>
+                <option value="Singapore (SIN)">Singapore (SIN)</option>
+                <option value="Sydney (SYD)">Sydney (SYD)</option>
+                <option value="Dubai (DXB)">Dubai (DXB)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="estBeach">Target Beach</label>
+              <select id="estBeach"></select>
+            </div>
+            <div class="form-field">
+              <label for="estMode">Preferred Mode</label>
+              <select id="estMode">
+                <option value="flight">Flight + Coastal Shuttle</option>
+                <option value="bus">Express Coach / Intercity Bus</option>
+                <option value="combo">Eco Air-Rail-Bus Combo</option>
+              </select>
+            </div>
+            <div class="form-field estimator-btn-wrap">
+              <button class="btn-primary-teal full-width" id="calculateRouteBtn" type="button">Estimate Transit</button>
+            </div>
+          </div>
+          <div class="estimator-result" id="estimatorResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3B: BOOK TICKETS ==================== -->
+    <section class="spa-view" id="view-tickets" data-view="tickets">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-eyebrow">ONLINE RESERVATION &bull; ECO-PERMIT &amp; TRANSIT BOARDING</div>
+            <h1 class="page-hero-title">Book Shoreline Tickets &amp; Travel Passes</h1>
+            <p class="section-desc">Reserve verified beach sanctuary eco-passes, coastal express bus transfers, or bundled air-to-shoreline tickets across North, South, West, and East zones.</p>
+          </div>
+          <div class="displaying-pill">
+            <span>Confirmed Passes:</span>
+            <strong id="bookedTicketsCount">0 Passes</strong>
+          </div>
+        </div>
+
+        <div class="ticket-booking-grid">
+          <!-- Left: Booking Form -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <span class="pill-soft-teal">INSTANT E-TICKET GENERATOR</span>
+              <h3>Reserve Your Coastal Pass</h3>
+            </div>
+            <form id="ticketBookingForm" class="styled-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="tkZone">Coastal Zone *</label>
+                  <select id="tkZone">
+                    <option value="all">All Coastal Zones (24 Beaches)</option>
+                    <option value="north">North Horizon (6 Beaches)</option>
+                    <option value="south">South Horizon (6 Beaches)</option>
+                    <option value="west">West Horizon (6 Beaches)</option>
+                    <option value="east">East Horizon (6 Beaches)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="tkBeach">Destination Beach *</label>
+                  <select id="tkBeach"></select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="tkPackage">Ticket / Transit Package *</label>
+                  <select id="tkPackage"></select>
+                </div>
+                <div class="form-field">
+                  <label for="tkDate">Travel Date *</label>
+                  <input type="date" id="tkDate" required />
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-field">
+                  <label for="tkAdults">Adults (12+ yrs)</label>
+                  <input type="number" id="tkAdults" min="1" max="12" value="2" />
+                </div>
+                <div class="form-field">
+                  <label for="tkChildren">Children (50% Off)</label>
+                  <input type="number" id="tkChildren" min="0" max="10" value="0" />
+                </div>
+                <div class="form-field">
+                  <label for="tkHub">Departure Hub</label>
+                  <select id="tkHub">
+                    <option value="Local Coastal Terminal">Local Coastal Terminal</option>
+                    <option value="New York (JFK)">New York (JFK)</option>
+                    <option value="London (LHR)">London (LHR)</option>
+                    <option value="Singapore (SIN)">Singapore (SIN)</option>
+                    <option value="Sydney (SYD)">Sydney (SYD)</option>
+                    <option value="Dubai (DXB)">Dubai (DXB)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="tkName">Lead Traveler Name *</label>
+                  <input type="text" id="tkName" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Jordan Rivera" />
+                </div>
+                <div class="form-field">
+                  <label for="tkEmail">E-Ticket Delivery Email *</label>
+                  <input type="email" id="tkEmail" required maxlength="120" autocomplete="email" placeholder="traveler@example.com" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="tkPhone">Mobile Contact Number *</label>
+                  <input type="tel" id="tkPhone" required maxlength="24" inputmode="tel" autocomplete="tel" placeholder="+1 (555) 234-5678" />
+                </div>
+                <div class="form-field">
+                  <label for="tkPromo">Promo Code (e.g. BLUEPASS26)</label>
+                  <div class="promo-input-row">
+                    <input type="text" id="tkPromo" maxlength="20" autocapitalize="characters" placeholder="Optional code" />
+                    <button type="button" class="btn-outline-sm" id="applyPromoBtn">Apply</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary-teal full-width">Confirm &amp; Issue Digital Ticket</button>
+            </form>
+          </div>
+
+          <!-- Right: Live Fare Breakdown + Issued E-Ticket Preview -->
+          <div class="ticket-summary-column">
+            <div class="panel-card fare-summary-card">
+              <span class="pill-soft-gold">LIVE FARE &amp; CONSERVATION BREAKDOWN</span>
+              <div class="selected-beach-preview" id="tkBeachPreview"></div>
+              <div class="fare-lines" id="tkFareLines"></div>
+            </div>
+
+            <div class="eticket-card" id="latestEticketCard" hidden>
+              <!-- Populated dynamically upon booking -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Bookings History -->
+        <div class="booked-tickets-section">
+          <h3>My Booked Shoreline Tickets</h3>
+          <div class="booked-tickets-grid" id="bookedTicketsGrid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FEEDBACK & QUERIES ==================== -->
+    <section class="spa-view" id="view-feedback" data-view="feedback">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-eyebrow">VISITOR VOICE &amp; COASTAL SUPPORT DESK</div>
+            <h1 class="page-hero-title">Viewer Feedback &amp; Travel Inquiries</h1>
+            <p class="section-desc">Share your shoreline experiences, rate beach conservation quality, or submit travel queries to our marine tourism specialists.</p>
+          </div>
+        </div>
+
+        <div class="feedback-split-grid">
+          <!-- Left: Viewer Feedback Form -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <span class="pill-soft-teal">VISITOR REVIEW PORTAL</span>
+              <h3>Submit Shoreline Feedback</h3>
+            </div>
+            <form id="feedbackForm" class="styled-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="fbName">Full Name *</label>
+                  <input type="text" id="fbName" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Elena Rostova" />
+                </div>
+                <div class="form-field">
+                  <label for="fbEmail">Email Address *</label>
+                  <input type="email" id="fbEmail" required maxlength="120" autocomplete="email" placeholder="name@example.com" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="fbZone">Coastal Zone Visited</label>
+                  <select id="fbZone">
+                    <option value="North Horizon">North Horizon</option>
+                    <option value="South Horizon">South Horizon</option>
+                    <option value="West Horizon">West Horizon</option>
+                    <option value="East Horizon">East Horizon</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="fbBeach">Beach Name</label>
+                  <select id="fbBeach"></select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Overall Shoreline Rating *</label>
+                <div class="star-rating-input" id="starRatingInput" role="radiogroup" aria-label="Beach Rating">
+                  <button type="button" class="star-btn is-filled" data-star="1" aria-label="1 star">&#9733;</button>
+                  <button type="button" class="star-btn is-filled" data-star="2" aria-label="2 stars">&#9733;</button>
+                  <button type="button" class="star-btn is-filled" data-star="3" aria-label="3 stars">&#9733;</button>
+                  <button type="button" class="star-btn is-filled" data-star="4" aria-label="4 stars">&#9733;</button>
+                  <button type="button" class="star-btn is-filled" data-star="5" aria-label="5 stars">&#9733;</button>
+                  <span class="star-score-label" id="starScoreLabel">5.0 / 5.0 Excellent</span>
+                </div>
+              </div>
+              <div class="form-field">
+                <div class="field-label-row">
+                  <label for="fbComment">Your Experience &amp; Cleanliness Notes *</label>
+                  <span class="char-counter" id="fbCommentCount">0 / 600</span>
+                </div>
+                <textarea id="fbComment" rows="4" required minlength="10" maxlength="600" placeholder="Tell fellow travelers about water clarity, local hospitality, and sustainable facilities..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary-teal full-width">Post Verified Feedback</button>
+            </form>
+          </div>
+
+          <!-- Right: Travel Queries Form + FAQ -->
+          <div class="panel-card" id="queriesSectionAnchor">
+            <div class="panel-card-header">
+              <span class="pill-soft-gold">COASTAL QUERIES DESK</span>
+              <h3>Ask a Travel or Conservation Query</h3>
+            </div>
+            <form id="queryForm" class="styled-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="qName">Your Name *</label>
+                  <input type="text" id="qName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name" />
+                </div>
+                <div class="form-field">
+                  <label for="qTopic">Query Category</label>
+                  <select id="qTopic">
+                    <option value="Eco-Permits & Entry Fees">Eco-Permits &amp; Entry Fees</option>
+                    <option value="Bus & Flight Transfers">Bus &amp; Flight Transfers</option>
+                    <option value="Seasonal Water Conditions">Seasonal Water Conditions</option>
+                    <option value="Data & PDF/DOC Licensing">Data &amp; PDF/DOC Licensing</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="qEmail">Reply Email *</label>
+                <input type="email" id="qEmail" required maxlength="120" autocomplete="email" placeholder="you@domain.com" />
+              </div>
+              <div class="form-field">
+                <div class="field-label-row">
+                  <label for="qMessage">Your Question *</label>
+                  <span class="char-counter" id="qMessageCount">0 / 800</span>
+                </div>
+                <textarea id="qMessage" rows="3" required minlength="10" maxlength="800" placeholder="Enter your question about visas, ferry schedules, permits, or coastal seasons..."></textarea>
+              </div>
+              <button type="submit" class="btn-outline-teal full-width">Submit Query Ticket</button>
+            </form>
+
+            <!-- Quick FAQ Accordion -->
+            <div class="faq-box">
+              <h4>Frequently Asked Coastal Queries</h4>
+              <details open>
+                <summary>How are the PDF and DOC beach guides generated?</summary>
+                <p>Every zone and individual beach card allows instant offline generation of formatted PDF guidebooks and Microsoft Word-compatible (.doc) specification sheets directly in your browser.</p>
+              </details>
+              <details>
+                <summary>Are eco-permits required for Maya Bay and Whitehaven?</summary>
+                <p>Yes. Maya Bay Lagoon collects a 400 THB marine park conservation fee, and Whitehaven Beach enforces managed eco-permit boat quotas to protect silica dunes.</p>
+              </details>
+              <details>
+                <summary>How does the bottom ticker obtain my location?</summary>
+                <p>It uses the standard HTML5 Geolocation API (with your permission) to display live coordinates and regional coastal telemetry alongside the current date and time.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Visitor Feedback Feed -->
+        <div class="feedback-feed-section">
+          <h3>Recent Community Feedback &amp; Reviews</h3>
+          <div class="feedback-cards-list" id="feedbackList">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ABOUT US & CONTACT US ==================== -->
+    <section class="spa-view" id="view-about" data-view="about">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-eyebrow">ORGANIZATION PROFILE &amp; SYSTEM DEVELOPER</div>
+            <h1 class="page-hero-title">About Us &amp; Contact Us</h1>
+            <p class="section-desc">Meet the engineering and marine research organization behind BeautyOfBeaches, driving sustainable coastal tourism and open oceanographic data.</p>
+          </div>
+          <div class="about-doc-actions">
+            <button class="btn-outline-sm" id="aboutDownloadPdfBtn" type="button">Org Profile (PDF)</button>
+            <button class="btn-outline-sm" id="aboutDownloadDocBtn" type="button">Org Profile (DOC)</button>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Organization Mission Card -->
+          <div class="panel-card">
+            <span class="pill-soft-teal">BLUE HORIZONS COASTAL SYSTEMS INC.</span>
+            <h2 class="about-heading">Empowering Coastal Economies Through Transparent Tourism</h2>
+            <p class="about-copy">
+              Tourism is one of the largest economic engines on Earth, generating vital foreign exchange and sustaining millions of coastal livelihoods. <strong>BeautyOfBeaches</strong> was architected by <strong>Blue Horizons Coastal Systems</strong> to connect travelers, researchers, and municipal eco-trusts with zone-wise beach intelligence across North, South, West, and East hemispheres.
+            </p>
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <strong>12+ Monitored Horizons</strong>
+                <span>Verified water clarity, seasonal windows, and sustainable fee transparency.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Intermodal Eco-Transit</strong>
+                <span>Direct flight and express coach partnerships minimizing shoreline congestion.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Open Export Standards</strong>
+                <span>Zero-lock-in downloadable PDF &amp; DOC field dossiers for travelers and educators.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Contact Details Card (Email ID, Address, Contact Number) -->
+          <div class="panel-card contact-highlight-card">
+            <span class="pill-soft-gold">DEVELOPER &amp; ORGANIZATION CONTACT DETAILS</span>
+            <h2 class="about-heading">Reach Our Engineering &amp; Marine Desk</h2>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-row">
+                <div class="contact-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="contact-label">Official Email ID</span>
+                  <a href="mailto:contact@beautyofbeaches.org" class="contact-value">contact@beautyofbeaches.org</a>
+                  <span class="contact-sub">Developer Support: dev@bluehorizonssystems.com</span>
+                </div>
+              </div>
+
+              <div class="contact-detail-row">
+                <div class="contact-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="contact-label">Contact Number</span>
+                  <a href="tel:+14158904420" class="contact-value">+1 (415) 890-4420</a>
+                  <span class="contact-sub">Toll-Free Coastal Desk: +1-800-555-2322 (24/7)</span>
+                </div>
+              </div>
+
+              <div class="contact-detail-row">
+                <div class="contact-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 21s-7-6.2-7-11.5a7 7 0 1114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="contact-label">Registered Organization Address</span>
+                  <strong class="contact-value">Blue Horizons Coastal Systems Inc.</strong>
+                  <span class="contact-sub">Suite 402, Oceanic Innovation Harbor, 780 Embarcadero Marina Blvd, San Francisco, CA 94107, USA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Direct Message Form -->
+            <form id="contactOrgForm" class="styled-form compact-form" novalidate>
+              <h4>Send Direct Message to Developers</h4>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <input type="text" id="cName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your Name *" aria-label="Your Name" />
+                </div>
+                <div class="form-field">
+                  <input type="email" id="cEmail" required maxlength="120" autocomplete="email" placeholder="Your Email *" aria-label="Your Email" />
+                </div>
+              </div>
+              <div class="form-field">
+                <div class="field-label-row">
+                  <label for="cMsg">Inquiry Details *</label>
+                  <span class="char-counter" id="cMsgCount">0 / 800</span>
+                </div>
+                <textarea id="cMsg" rows="2" required minlength="10" maxlength="800" placeholder="Partnership, API, or coastal portal inquiry..." aria-label="Message"></textarea>
+              </div>
+              <button type="submit" class="btn-primary-teal full-width">Dispatch Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: SITE MAP ==================== -->
+    <section class="spa-view" id="view-sitemap" data-view="sitemap">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-eyebrow">SPA ARCHITECTURE &amp; DIRECTORY</div>
+            <h1 class="page-hero-title">Interactive Portal Site Map</h1>
+            <p class="section-desc">Navigate directly to any zone, beach dossier, gallery collection, transit advertisement, or support utility within the Single-Page Application.</p>
+          </div>
+        </div>
+
+        <div class="sitemap-grid" id="sitemapGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Main Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-dot"></span>
+        <strong>BeautyOfBeaches Marine Network</strong>
+        <span>&bull; &copy; 2026 Blue Horizons Coastal Systems Inc. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-nav="explore">Zone Catalog</button>
+        <button type="button" data-nav="gallery">4K Gallery</button>
+        <button type="button" data-nav="transit">Transit Ads</button>
+        <button type="button" data-nav="tickets">Book Tickets</button>
+        <button type="button" data-nav="feedback">Queries &amp; Feedback</button>
+        <button type="button" data-nav="about">About &amp; Contact</button>
+        <button type="button" data-nav="sitemap">Site Map</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Continuous Scrolling Bottom Ticker (Date, Time, HTML5 Geolocation & Marine Telemetry) -->
+  <div class="bottom-ticker-bar" role="region" aria-label="Live Date, Time, and Geolocation Ticker">
+    <div class="ticker-badge-fixed">
+      <span class="ticker-live-dot"></span>
+      <span>LIVE TELEMETRY</span>
+    </div>
+    <div class="ticker-marquee-viewport">
+      <div class="ticker-marquee-track" id="tickerMarqueeTrack">
+        <!-- Duplicated seamlessly by JS for infinite continuous scrolling -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Beach Detail Modal -->
+  <div class="modal-backdrop" id="beachModalBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="modalBeachTitle">
+      <button class="modal-close-btn" id="closeBeachModalBtn" type="button" aria-label="Close modal">&times;</button>
+      <div id="beachModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <button class="modal-close-btn" id="closeLightboxBtn" type="button" aria-label="Close lightbox">&times;</button>
+      <div id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <!-- Beach Video Theater Modal -->
+  <div class="modal-backdrop" id="videoModalBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <button class="modal-close-btn" id="closeVideoModalBtn" type="button" aria-label="Close video player">&times;</button>
+      <div id="videoModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Download Guides Hub Modal -->
+  <div class="modal-backdrop" id="downloadModalBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+      <button class="modal-close-btn" id="closeDownloadModalBtn" type="button" aria-label="Close download hub">&times;</button>
+      <div class="download-hub-body">
+        <span class="pill-soft-teal">EXPORT &amp; OFFLINE DOSSIERS</span>
+        <h3 id="downloadModalTitle">Download Beach Guides &amp; Data Sheets</h3>
+        <p>Export complete coastal details, economic tourism insights, water clarity metrics, and travel routes as PDF or Word (.doc) files.</p>
+        <div class="download-hub-options">
+          <div class="dl-option-card">
+            <div>
+              <strong>Complete Global Coastal Guidebook</strong>
+              <span>All 24 famous beaches across North, South, West &amp; East zones</span>
+            </div>
+            <div class="dl-btn-pair">
+              <button class="btn-primary-sm" data-export-scope="all" data-export-fmt="pdf" type="button">Download PDF</button>
+              <button class="btn-outline-sm" data-export-scope="all" data-export-fmt="doc" type="button">Download DOC</button>
+            </div>
+          </div>
+          <div class="dl-option-card">
+            <div>
+              <strong>Filter by Specific Zone</strong>
+              <span>Export a focused zone dossier</span>
+            </div>
+            <div class="dl-zone-select-row">
+              <select id="modalZoneExportSelect" aria-label="Select Zone to Export">
+                <option value="north">North Zone (6 Beaches)</option>
+                <option value="south">South Zone (6 Beaches)</option>
+                <option value="west">West Zone (6 Beaches)</option>
+                <option value="east">East Zone (6 Beaches)</option>
+              </select>
+              <button class="btn-primary-sm" id="modalZonePdfBtn" type="button">PDF</button>
+              <button class="btn-outline-sm" id="modalZoneDocBtn" type="button">DOC</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pdf-doc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
